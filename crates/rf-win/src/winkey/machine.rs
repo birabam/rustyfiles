@@ -49,6 +49,8 @@ pub const VK_E: u32 = 0x45;
 pub const VK_D: u32 = 0x44;
 pub const VK_R: u32 = 0x52;
 pub const VK_S: u32 = 0x53;
+pub const VK_M: u32 = 0x4D;
+pub const VK_X: u32 = 0x58;
 pub const VK_V: u32 = 0x56;
 pub const VK_OEM_PERIOD: u32 = 0xBE;
 pub const VK_SHIFT: u32 = 0x10;
@@ -67,6 +69,8 @@ const fn combo_of(vk: u32, input_panels: bool) -> Option<Combo> {
         VK_E => Some(Combo::Explorer),
         VK_D => Some(Combo::Desktop),
         VK_R => Some(Combo::Run),
+        VK_M => Some(Combo::MinimizeAll),
+        VK_X => Some(Combo::QuickMenu),
         VK_OEM_PERIOD if input_panels => Some(Combo::InputPanel(View::Emoji)),
         VK_V if input_panels => Some(Combo::InputPanel(View::Clipboard)),
         0x31..=0x39 => Some(Combo::App((vk - 0x31) as u8)),
