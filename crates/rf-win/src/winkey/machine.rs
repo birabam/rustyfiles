@@ -34,6 +34,10 @@ pub enum Combo {
     /// Win+R: Windows' Run dialog (issue 1075).
     Run,
     /// Win+Shift+S: the screen snip.
+    MinimizeAll,
+    /// Win+X: quick power-user menu.
+    QuickMenu,
+    /// Win+Shift+S: the screen snip.
     Snip,
     /// Win+. and Win+V: the Windows input panel's emoji and clipboard views (issue 1097).
     InputPanel(View),
