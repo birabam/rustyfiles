@@ -35,6 +35,8 @@ const CODE_COMBO_EMOJI: u32 = 15;
 const CODE_COMBO_CLIPBOARD: u32 = 16;
 /// Win+R: Windows' Run dialog (issue 1075).
 const CODE_COMBO_RUN: u32 = 17;
+const CODE_COMBO_MINIMIZE_ALL: u32 = 18;
+const CODE_COMBO_QUICK_MENU: u32 = 19;
 const CODE_CHORD: u32 = 0x20;
 
 fn effect_code(e: Effect) -> u32 {
@@ -75,6 +77,8 @@ impl Posted {
             Posted::WinCombo(Combo::Explorer) => CODE_COMBO_EXPLORER,
             Posted::WinCombo(Combo::Desktop) => CODE_COMBO_DESKTOP,
             Posted::WinCombo(Combo::Run) => CODE_COMBO_RUN,
+            Posted::WinCombo(Combo::MinimizeAll) => CODE_COMBO_MINIMIZE_ALL,
+            Posted::WinCombo(Combo::QuickMenu) => CODE_COMBO_QUICK_MENU,
             Posted::WinCombo(Combo::Snip) => CODE_COMBO_SNIP,
             Posted::WinCombo(Combo::InputPanel(View::Emoji)) => CODE_COMBO_EMOJI,
             Posted::WinCombo(Combo::InputPanel(View::Clipboard)) => CODE_COMBO_CLIPBOARD,
@@ -90,6 +94,8 @@ impl Posted {
             CODE_COMBO_EXPLORER => Some(Posted::WinCombo(Combo::Explorer)),
             CODE_COMBO_DESKTOP => Some(Posted::WinCombo(Combo::Desktop)),
             CODE_COMBO_RUN => Some(Posted::WinCombo(Combo::Run)),
+            CODE_COMBO_MINIMIZE_ALL => Some(Posted::WinCombo(Combo::MinimizeAll)),
+            CODE_COMBO_QUICK_MENU => Some(Posted::WinCombo(Combo::QuickMenu)),
             CODE_COMBO_SNIP => Some(Posted::WinCombo(Combo::Snip)),
             CODE_COMBO_EMOJI => Some(Posted::WinCombo(Combo::InputPanel(View::Emoji))),
             CODE_COMBO_CLIPBOARD => Some(Posted::WinCombo(Combo::InputPanel(View::Clipboard))),
